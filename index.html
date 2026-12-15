@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#eef0f3">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,11 +17,34 @@
 <title>포텐 휴가관리</title>
 </head>
 <body>
-<div id="app"></div>
-<div id="cover" role="status">
-  <img src="icons/icon-192.png" width="64" height="64" alt="">
-  <p id="coverText">휴가관리를 여는 중입니다.</p>
-  <button id="retry" type="button" hidden>다시 열기</button>
+<div id="screen">
+  <div id="notice" role="status" hidden>
+    <p id="noticeText"></p>
+    <button id="noticeClose" type="button" aria-label="공지 닫기">닫기</button>
+  </div>
+  <div id="stage">
+    <div id="app"></div>
+
+    <div id="cover" role="status">
+      <img src="icons/icon-192.png" width="64" height="64" alt="">
+      <p id="coverText">휴가관리를 여는 중입니다.</p>
+      <div id="coverBar" aria-hidden="true"></div>
+      <button id="retry" class="main" type="button" hidden>다시 열기</button>
+    </div>
+
+    <div id="guide" hidden>
+      <div class="guide-in">
+        <img src="icons/icon-192.png" width="64" height="64" alt="">
+        <h1 id="guideTitle"></h1>
+        <p id="guideLead"></p>
+        <ol id="guideSteps"></ol>
+        <p id="guideNote"></p>
+        <a id="guideGo" class="main" hidden></a>
+        <button id="guideAdd" class="main" type="button" hidden>홈 화면에 추가</button>
+        <button id="guideSkip" class="sub" type="button"></button>
+      </div>
+    </div>
+  </div>
 </div>
 <script src="shell.js"></script>
 </body>
